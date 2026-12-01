@@ -1333,10 +1333,13 @@
 
   function clamp(val, min, max) { return Math.min(Math.max(val, min), max); }
 
-  // Área visível sem a barra de rolagem — é a referência de top/right/bottom
-  // em elementos position: fixed (window.innerWidth inclui a barra).
-  function viewW() { return document.documentElement.clientWidth  || window.innerWidth; }
-  function viewH() { return document.documentElement.clientHeight || window.innerHeight; }
+  // Referência de top/right/bottom em elementos position: fixed. A janela (innerWidth/innerHeight)
+  // é o bloco de contenção do fixed; o clientWidth/clientHeight do <html> sem a barra de rolagem
+  // às vezes é menor que a tela (WebView de app Android com <html> de altura do conteúdo). Usar o
+  // maior dos dois evita que o painel e o arrasto fiquem presos num quadradinho. No desktop, a
+  // diferença é só a barra de rolagem.
+  function viewW() { return Math.max(document.documentElement.clientWidth  || 0, window.innerWidth  || 0); }
+  function viewH() { return Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0); }
 
   // Abre o painel acima ou abaixo do botão (onde houver mais espaço),
   // sempre dentro da janela.
