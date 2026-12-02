@@ -23,7 +23,7 @@ Escolha **uma** opção, de acordo com o seu site.
 Cole esta linha logo antes de `</body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/thaynabds/accessability-widget@2.3.2/src/accessability-widget.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/thaynabds/accessability-widget@2.3.3/src/accessability-widget.js"></script>
 ```
 
 Pronto: o botão ♿ aparece no canto inferior direito.
@@ -46,7 +46,7 @@ Crie um arquivo `teste.html`, cole o conteúdo abaixo e abra com o navegador (do
   <p>Clique no botão ♿ no canto inferior direito.</p>
   <a href="https://github.com/thaynabds/accessability-widget">Um link</a>
 
-  <script src="https://cdn.jsdelivr.net/gh/thaynabds/accessability-widget@2.3.2/src/accessability-widget.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/thaynabds/accessability-widget@2.3.3/src/accessability-widget.js"></script>
 </body>
 </html>
 ```
@@ -194,10 +194,10 @@ As escolhas ficam salvas no navegador da pessoa (`localStorage`) e valem na pró
 
 ## ❓ Problemas comuns
 
-- **O botão não aparece (tag `<script>`)** — confira se a linha está **antes de `</body>`** e se a URL está completa, com `@2.3.2`.
+- **O botão não aparece (tag `<script>`)** — confira se a linha está **antes de `</body>`** e se a URL está completa, com `@2.3.3`.
 - **O botão não aparece (npm)** — pelo npm é preciso chamar `init()` ou renderizar `<AccessAbilityWidget />`.
 - **Erro no Next.js / SSR** — use `@thaynabds/accessability-widget/react`; o módulo já tem `'use client'` e não faz nada no servidor.
-- **Atualizei, mas continua a versão antiga** — use sempre a URL com versão (`@2.3.2`). Com `@latest` o jsDelivr pode demorar até 7 dias para atualizar o cache.
+- **Atualizei, mas continua a versão antiga** — use sempre a URL com versão (`@2.3.3`). Com `@latest` o jsDelivr pode demorar até 7 dias para atualizar o cache.
 
 ---
 
