@@ -1,16 +1,16 @@
 // Soma os relatórios JUnit (Node, navegador e API Java) e, com WRITE_TEST_RECORD=1, grava o
 // contador e a tabela no README.md e uma linha em TESTES.md. Sem a variável só imprime o resumo.
 import { appendFileSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const reportsDir = process.env.TEST_REPORTS_DIR ? join(process.cwd(), process.env.TEST_REPORTS_DIR) : repo;
+const reportsDir = process.env.TEST_REPORTS_DIR ? resolve(process.env.TEST_REPORTS_DIR) : repo;
 
 const groups = [
   { key: "node", label: "Node (test/*.test.mjs)", match: (p) => p.endsWith("TEST-node.xml") },
   { key: "browser", label: "Navegador (tests/widget.test.html no Chrome)", match: (p) => p.endsWith("TEST-browser.xml") },
-  { key: "api", label: "API Java (api/)", match: (p) => /surefire-reports\/TEST-.*\.xml$/.test(p) },
+  { key: "api", label: "API Java (api/)", match: (p) => /(?:surefire-reports|test-reports-api)\/TEST-[^/]*\.xml$/.test(p) },
 ];
 
 function walk(dir, found) {

@@ -32,7 +32,8 @@ test('soma Node, navegador e API e aprova quando tudo passa', () => {
   const dir = fixture({
     'test-reports-widget/TEST-node.xml': node,
     'test-reports-widget/TEST-browser.xml': browser,
-    'test-reports-api/surefire-reports/TEST-x.xml': api,
+    // Formato do artefato no GitHub: a pasta surefire-reports some.
+    'test-reports-api/TEST-x.xml': api,
   });
   const run = record(dir);
   rmSync(dir, { recursive: true, force: true });
@@ -50,6 +51,18 @@ test('uma falha plantada reprova e é contada', () => {
   rmSync(dir, { recursive: true, force: true });
   assert.equal(run.status, 1);
   assert.match(run.stdout, /falhas 1/);
+});
+
+test('relatórios locais do Maven também contam', () => {
+  const dir = fixture({
+    'test-results/TEST-node.xml': node,
+    'test-results/TEST-browser.xml': browser,
+    'api/target/surefire-reports/TEST-x.xml': api,
+  });
+  const run = record(dir);
+  rmSync(dir, { recursive: true, force: true });
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /Testes: 6 /);
 });
 
 test('sem o relatório de um grupo não aprova', () => {
