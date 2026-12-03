@@ -3,6 +3,9 @@
 Central de acessibilidade para qualquer site (botão ♿ arrastável ou Alt+A): 8 temas com perfil claro e escuro, filtros de cor, fonte para dislexia, leitura em voz alta, perfis rápidos e muito mais: 30 recursos ao todo. **Grátis, sem cadastro, uma linha de código.**
 
 [![npm](https://img.shields.io/npm/v/@thaynabds/accessability-widget)](https://www.npmjs.com/package/@thaynabds/accessability-widget)
+<!-- test-badge:start -->
+[![Testes](https://img.shields.io/badge/testes-sem%20relat%C3%B3rio-B42318)](TESTES.md)
+<!-- test-badge:end -->
 [![Demo](https://img.shields.io/badge/demo-ver%20ao%20vivo-brightgreen)](https://thaynabds.github.io/accessability-widget/demo/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 [![WCAG 2.2](https://img.shields.io/badge/WCAG-2.2%20AA-green)](https://www.w3.org/WAI/WCAG22/quickref/)
@@ -304,6 +307,12 @@ Stack: Java 21, Spring Boot 3.3, Spring Data JPA, H2, JJWT 0.12.6, BCrypt, OpenA
 
 ---
 
+## ✅ Testes
+
+<!-- test-results:start -->
+Ainda sem execução registrada.
+<!-- test-results:end -->
+
 ## 👩‍💻 Para quem quer contribuir
 
 ```bash
@@ -311,13 +320,15 @@ git clone https://github.com/thaynabds/accessability-widget.git
 cd accessability-widget
 npm install
 npm test                      # testes do widget, do pacote e do React
+npm run test:browser          # tests/widget.test.html no Chrome headless
 python3 -m http.server 5500   # demo em http://localhost:5500/demo/
 ```
 
 <details>
 <summary>Testes, versões e publicação</summary>
 
-- Testes no navegador: com o servidor acima, abra `http://localhost:5500/tests/widget.test.html` (de preferência com emulação de celular no DevTools). A página mostra `WIDGET_TESTS_OK` quando tudo passa.
+- Testes no navegador: `npm run test:browser` abre `tests/widget.test.html` no Chrome headless, com tela de celular e toque, e falha se algum caso falhar. Para ver na tela, abra `http://localhost:5500/tests/widget.test.html` com o servidor acima. A página mostra `WIDGET_TESTS_OK` quando tudo passa.
+- Registro: `npm run test:record` soma os relatórios de `test-results/` e `api/target/surefire-reports/`. No GitHub, o workflow grava o contador do README e uma linha em `TESTES.md` a cada push na `main`.
 - Testes da API: `cd api && ./mvnw test`.
 - A demo é publicada no GitHub Pages a cada push na `main` (`.github/workflows/pages.yml`).
 - Nova versão: atualize `version` em `package.json`, `index.cjs` e `src/accessability-widget.js` (cabeçalho, mensagem do console e `version`); troque a URL `@X.Y.Z` no README e na demo; rode `npm test` (o `test/version.test.mjs` falha se algum desses lugares ficar com outra versão); crie a tag (`git tag vX.Y.Z && git push origin vX.Y.Z`) e publique com `npm publish`.
