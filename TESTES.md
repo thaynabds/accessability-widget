@@ -8,6 +8,7 @@ Cada execução do workflow [Testes](https://github.com/thaynabds/accessability-
 
 | Quando | Onde | Commit | Node | Navegador | API Java | Total | Falhas | Erros | Ignorados |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 3 de dezembro de 2026 | https://github.com/thaynabds/accessability-widget/actions/runs/47037011982 | `16ad2228a298ca2689839de2cdec5f2a1a26b225` | 72 | 25 | 13 | 110 | 0 | 0 | 0 |
 <!-- rows:end -->
 
 ## Falhas nomeadas

@@ -4,7 +4,7 @@ Central de acessibilidade para qualquer site (botão ♿ arrastável ou Alt+A): 
 
 [![npm](https://img.shields.io/npm/v/@thaynabds/accessability-widget)](https://www.npmjs.com/package/@thaynabds/accessability-widget)
 <!-- test-badge:start -->
-[![Testes](https://img.shields.io/badge/testes-sem%20relat%C3%B3rio-B42318)](TESTES.md)
+[![Testes](https://img.shields.io/badge/testes-110%20passando-1E6B5E)](TESTES.md)
 <!-- test-badge:end -->
 [![Demo](https://img.shields.io/badge/demo-ver%20ao%20vivo-brightgreen)](https://thaynabds.github.io/accessability-widget/demo/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
@@ -310,7 +310,16 @@ Stack: Java 21, Spring Boot 3.3, Spring Data JPA, H2, JJWT 0.12.6, BCrypt, OpenA
 ## ✅ Testes
 
 <!-- test-results:start -->
-Ainda sem execução registrada.
+Última execução em 3 de dezembro de 2026. Registro: https://github.com/thaynabds/accessability-widget/actions/runs/47037011982. Commit: `16ad2228a298ca2689839de2cdec5f2a1a26b225`.
+
+| Grupo | Executados | Falhas | Erros | Ignorados |
+|---|---:|---:|---:|---:|
+| Node (test/*.test.mjs) | 72 | 0 | 0 | 0 |
+| Navegador (tests/widget.test.html no Chrome) | 25 | 0 | 0 | 0 |
+| API Java (api/) | 13 | 0 | 0 | 0 |
+| **Total** | **110** | **0** | **0** | **0** |
+
+O workflow [Testes](https://github.com/thaynabds/accessability-widget/actions/workflows/test.yml) roda os três grupos a cada push e pull request. Na `main`, ele grava esta tabela e uma linha em [TESTES.md](TESTES.md), com ou sem falha. Quando algo falha, o nome do teste fica em TESTES.md.
 <!-- test-results:end -->
 
 ## 👩‍💻 Para quem quer contribuir
